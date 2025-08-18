@@ -1,0 +1,33 @@
+REGISTER '/usr/hdp/3.0.1.0-187/pig/lib/piggybank.jar';
+movies = LOAD '/user/maria_dev/ml-latest/movies.csv' USING org.apache.pig.piggybank.storage.CSVExcelStorage()
+        AS (movieId:int, title:chararray, genres:chararray);
+
+ratings = LOAD '/user/maria_dev/ml-latest/ratings.csv' USING org.apache.pig.piggybank.storage.CSVExcelStorage()
+        AS (userId:int, movieId:int, rating:float, timestamp:chararray);
+
+movie_ratings = GROUP ratings BY movieId;
+movie_counts = FOREACH movie_ratings GENERATE group AS movieId, COUNT(ratings) AS rating_count;
+
+
+popular_movies = FILTER movie_counts BY rating_count >= 30;
+
+myratings = JOIN popular_movies BY movieId, ratings BY movieId;
+
+movies_with_ratings = JOIN myratings BY popular_movies::movieId, movies BY movieId;
+
+genres_split = FOREACH movies_with_ratings GENERATE
+                FLATTEN(STRSPLITTOBAG(movies::genres, '\\|')) AS genre, 
+                ratings::rating AS rating;
+
+grouped_by_genre = GROUP genres_split BY genre;
+genre_stats = FOREACH grouped_by_genre GENERATE 
+                group AS genre,
+                COUNT(genres_split) AS total_count,
+                AVG(genres_split.rating) AS avg_rating;
+
+sorted_genre_stats = ORDER genre_stats BY total_count DESC;
+
+
+STORE sorted_genre_stats INTO '60192328/best_genre' USING PigStorage(',');
+
+DUMP sorted_genre_stats;
