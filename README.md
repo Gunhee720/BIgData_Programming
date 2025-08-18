@@ -4,33 +4,43 @@
 
 ### 📑 폴더 상세
 
-- **docs/**
-  - `09_GCP 기본설정.pdf`, `09_GCP.pdf` → GCP VM 생성, SSH/Putty 접속, Ambari 환경 설정
-  - `10_HDFS MapReduce Practice.pdf` → HDFS 사용법, wordcount.py 실습
-  - `11_Pig Hive.pdf` → Pig Latin, HiveQL 실습
-  - `11_2 Spark 1.pdf`, `12_1 Spark2.pdf` → Spark RDD, DataFrame, MLlib
-  - `12_2 Sqoop Flume.pdf` → RDBMS-HDFS 데이터 이동, 로그 수집
-  - `13_1 Kafka.pdf` → Kafka 기본, Pub/Sub 구조
-  - `13_2 Spark Streaming.pdf` → Spark Streaming, DStream, Window 연산
+- **GCP_MapReduce사용해서정렬/**  
+  _(HDFS & MapReduce 실습: 영화 데이터 평균 평점 계산 및 정렬)_  
+  - `avg-ratings-sort.py` → mrjob 기반 평균 평점 계산  
+  - `avg-ratings-sort_v2.py` → 역순 (정렬 로직 보완)  
+  - `avg-timestamp.py` 
+  - `GCP_MapReduce사용해서정렬.pdf` → 실습 보고서  
+  - `코드 결과(평균평점오름차순).txt` → 오름차순 결과  
+  - `코드결과(평균평점내림차순).txt` → 내림차순 결과  
 
-- **notebooks/**
-  - `Mobile Price Classification data_featureselection.ipynb` → 모바일 가격 분류 (Feature Selection + Logistic Regression)
-  - `MNIST_LR모델학습.ipynb` → MNIST 데이터셋을 이용한 Logistic Regression 학습
-  - `Moviedata_예측평점구하기with item-item.ipynb` → Item-Item Collaborative Filtering 기반 영화 평점 예측
+- **MNIST_LR모델학습/**  
+  _(머신러닝: MNIST 데이터셋 분류 모델 학습)_  
+  - `MNIST_LR모델학습.ipynb` → Logistic Regression 학습 코드  
+  - `MNIST_LR모델학습.pdf` → 실행 결과 보고서  
 
-- **code/**
-  - `avg-ratings-sort.py` → 영화별 평균 평점 계산 + 정렬 (MapReduce with mrjob)
-  - `Spark사용해서특정영화찾기.py` → Spark SQL & RDD로 조건에 맞는 영화 검색
-  - `Pig 영화데이터 정렬코드` → Pig Latin으로 영화 데이터 장르별 정렬
+- **Mobile Price Classification data_featureselection/**  
+  _(머신러닝: 휴대폰 가격대 분류, 피처 선택 + 로지스틱 회귀)_  
+  - `archive/` → 원본 데이터셋  
+  - `Mobile Price Classification data_featureselection.ipynb` → 피처 선택 및 분류 실습 코드  
+  - `Mobile Price Classification data_featureselection.pdf` → 실행 결과 보고서  
 
-- **results/**
-  - `MNIST_LR모델학습.pdf` → MNIST 모델 학습 결과
-  - `Moviedata_예측평점구하기with item-item.pdf` → 추천시스템 실행 결과
-  - `Pig Latin사용해서 영화데이터 정렬.pdf` → Pig 실행 결과
-  - `Spark사용해서특정영화찾기.pdf` → Spark 실행 결과
-  - `GCP_MapReduce사용해서정렬.pdf` → MapReduce 실행 결과
+- **Moviedata_예측평점구하기with item-item/**  
+  _(추천시스템: Item-Item Collaborative Filtering 기반 영화 평점 예측)_  
+  - `Moviedata_예측평점구하기with item-item.ipynb` → 평점 예측 코드  
+  - `Moviedata_예측평점구하기with item-item.pdf` → 실행 결과 (RMSE 비교 포함)  
 
----
+- **Pig Latin사용해서 영화데이터 정렬/**  
+  _(Pig & SQL 실습: 영화 데이터 정렬)_  
+  - `Pig Latin사용해서 영화데이터 정렬.pdf` → Pig 실행 결과  
+  - `Pig 영화데이터 정렬코드` → Pig Latin 스크립트  
+  - `SQL영화데이터 정렬코드.sql` → SQL 스크립트  
+
+- **Spark사용해서특정영화찾기/**  
+  _(Spark 실습: 특정 조건의 영화 데이터 필터링)_  
+  - `Spark사용해서특정영화찾기.pdf` → Spark 실행 결과  
+  - `Spark사용해서특정영화찾기.py` → RDD 기반 Spark 코드  
+  - `Spark사용해서특정영화찾기_SQL.py` → Spark SQL 기반 코드  
+
 
 ## 🛠️ 환경 설정
 
